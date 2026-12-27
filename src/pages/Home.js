@@ -1,17 +1,17 @@
 import Hero from "../components/home/Hero";
+import HomeProducts from "../components/home/HomeProducts";
+import PromoBanner from "../components/home/PromoBanner";
 import Services from "../components/home/Services";
-import CategoryTabs from "../components/products/CategoryTabs";
-import ProductsSlider from "../components/products/ProductsSlider";
+import TopRated from "../components/home/TopRated";
 
 export default function Home() {
   return (
     <div className="flex flex-col gap-10">
       <Hero />
       <Services />
-      <div className="bg-[#F7F7F7] py-10">
-        <CategoryTabs />
-        <ProductsSlider />
-      </div>
+      <HomeProducts />
+      <PromoBanner />
+      <TopRated />
     </div>
   );
 }

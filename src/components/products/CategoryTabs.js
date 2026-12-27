@@ -1,31 +1,34 @@
-const categories = [
-  { id: "smartphones", label: "Smartphones" },
-  { id: "tablets", label: "Tablets" },
-  { id: "laptops", label: "Laptops" },
-  { id: "mobile-accessories", label: "Accessories" },
-  { id: "mens-watches", label: "Watches" },
-];
-
-export default function CategoryTabs({ active, onChange }) {
+export default function CategoryTabs({ categories = [], active, onChange }) {
   return (
-    <div className="container px-8 mb-8 mx-auto">
-      <div className="text-center">
-        <div className="inline-flex gap-3 justify-center items-center mx-auto overflow-x-auto rounded-full bg-white">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => onChange(category.id)}
-              className={`whitespace-nowrap rounded-full px-8 py-3 font-bold ${
-                active === category.id
-                  ? "bg-pink text-white"
-                  : "text-heading hover:text-pink"
-              }`}
-            >
-              {category.label}
-            </button>
-          ))}
-        </div>
+    <div className="mb-8">
+      <select
+        aria-label="Category"
+        value={active}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-full border border-border bg-white px-5 py-3 font-bold text-heading md:hidden"
+      >
+        {categories.map((category) => (
+          <option key={category.slug} value={category.slug}>
+            {category.name}
+          </option>
+        ))}
+      </select>
+
+      <div className="mx-auto hidden w-fit max-w-full overflow-x-auto rounded-full bg-white md:flex">
+        {categories.map((category) => (
+          <button
+            key={category.slug}
+            type="button"
+            onClick={() => onChange(category.slug)}
+            className={`whitespace-nowrap rounded-full px-6 py-4 font-bold ${
+              active === category.slug
+                ? "bg-pink text-white"
+                : "text-heading hover:text-pink"
+            }`}
+          >
+            {category.name}
+          </button>
+        ))}
       </div>
     </div>
   );

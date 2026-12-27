@@ -1,11 +1,13 @@
+import { useId, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Scrollbar } from "swiper/modules";
+import { Scrollbar } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/scrollbar";
 import ProductCard from "./ProductCard";
 
 const options = {
-  modules: [Navigation, Scrollbar],
+  modules: [Scrollbar],
+  rewind: true,
   spaceBetween: 10,
   slidesPerView: 1.3,
   breakpoints: {
@@ -13,12 +15,10 @@ const options = {
     768: { slidesPerView: 3 },
     1280: { slidesPerView: 5 },
   },
-  navigation: { prevEl: ".products-prev", nextEl: ".products-next" },
-  scrollbar: { el: ".products-scrollbar", draggable: true },
 };
 
 const arrowClass =
-  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-2xl text-heading hover:text-pink disabled:opacity-40";
+  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-white text-2xl text-heading hover:bg-pink hover:text-white";
 
 const scrollbarStyle = {
   "--swiper-scrollbar-size": "6px",
@@ -28,13 +28,24 @@ const scrollbarStyle = {
   "--swiper-scrollbar-drag-bg-color": "#000",
 };
 
-export default function ProductsSlider() {
+export default function ProductsSlider({ products = [] }) {
+  const [swiper, setSwiper] = useState(null);
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+
+  if (products.length === 0) {
+    return <p className="py-16 text-center">No products found</p>;
+  }
+
   return (
-    <div className="container px-8 mx-auto">
-      <Swiper {...options}>
-        {Array.from({ length: 10 }, (_, index) => (
-          <SwiperSlide key={index}>
-            <ProductCard />
+    <div className="container mx-auto px-8">
+      <Swiper
+        {...options}
+        onSwiper={setSwiper}
+        scrollbar={{ el: `.scrollbar-${id}`, draggable: true }}
+      >
+        {products.map((product) => (
+          <SwiperSlide key={product.id}>
+            <ProductCard product={product} />
           </SwiperSlide>
         ))}
       </Swiper>
@@ -43,14 +54,15 @@ export default function ProductsSlider() {
         <button
           type="button"
           aria-label="Previous"
-          className={`products-prev ${arrowClass}`}
+          onClick={() => swiper?.slidePrev()}
+          className={arrowClass}
         >
           ‹
         </button>
 
         <div className="relative h-1.5 flex-1">
           <div
-            className="products-scrollbar !w-full cursor-pointer"
+            className={`scrollbar-${id} !w-full cursor-pointer`}
             style={scrollbarStyle}
           />
         </div>
@@ -58,7 +70,8 @@ export default function ProductsSlider() {
         <button
           type="button"
           aria-label="Next"
-          className={`products-next ${arrowClass}`}
+          onClick={() => swiper?.slideNext()}
+          className={arrowClass}
         >
           ›
         </button>

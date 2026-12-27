@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import { Link, NavLink } from "react-router-dom";
 import TopBar from "./TopBar";
 
@@ -10,30 +9,60 @@ const icon = {
   strokeWidth: 1.8,
 };
 
+const icons = {
+  home: <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" />,
+  products: <path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z" />,
+  account: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+    </>
+  ),
+  cart: <path d="M5 8h14v12H5z M9 8V7a3 3 0 0 1 6 0v1" />,
+};
+
 const links = [
-  { path: "/", label: "Home" },
-  { path: "/products", label: "Products" },
+  { path: "/", label: "Home", icon: "home" },
+  { path: "/products", label: "Products", icon: "products" },
+];
+
+const mobileLinks = [
+  ...links,
+  { path: "/account", label: "Account", icon: "account" },
+  { path: "/cart", label: "Cart", icon: "cart" },
 ];
 
 const linkClass = ({ isActive }) =>
   isActive ? "text-pink" : "text-heading hover:text-pink";
 
 export default function Navbar() {
+  const cartCount = 0;
+
+  const badge = (
+    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink text-xs font-bold text-white">
+      {cartCount}
+    </span>
+  );
+
   return (
     <>
       <TopBar />
+
       <nav className="relative z-10 -mt-5 rounded-t-3xl bg-white py-4 font-nunito">
-        <div className="container mx-auto flex items-center justify-between px-8">
-          <Link to={"/"} className="text-3xl font-bold">
+        <div className="container mx-auto flex items-center justify-between px-5 md:px-8">
+          <Link to="/" className="text-2xl font-bold md:text-3xl">
             <span className="text-pink">App</span>
             <span className="text-violet">Shop</span>
           </Link>
 
-          <ul className="flex gap-10 font-bold">
+          {/* Desktop links */}
+          <ul className="hidden gap-10 font-bold md:flex">
             {links.map((l) => (
-              <NavLink to={l.path} className={linkClass} key={l.label}>
-                {l.label}
-              </NavLink>
+              <li key={l.path}>
+                <NavLink to={l.path} className={linkClass}>
+                  {l.label}
+                </NavLink>
+              </li>
             ))}
           </ul>
 
@@ -49,27 +78,51 @@ export default function Navbar() {
               </svg>
             </button>
 
-            <a href="#" aria-label="Account" className="hover:text-pink">
-              <svg {...icon}>
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-              </svg>
-            </a>
-
-            <a
-              href="#"
-              aria-label="Cart"
-              className="flex items-center gap-4 rounded-full border border-border px-4 py-2 hover:text-pink"
+            <Link
+              to="/account"
+              aria-label="Account"
+              className="hidden hover:text-pink md:block"
             >
-              <svg {...icon}>
-                <path d="M5 8h14v12H5z M9 8V7a3 3 0 0 1 6 0v1" />
-              </svg>
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink text-xs font-bold text-white">
-                0
-              </span>
-            </a>
+              <svg {...icon}>{icons.account}</svg>
+            </Link>
+
+            <Link
+              to="/cart"
+              aria-label="Cart"
+              className="hidden items-center gap-4 rounded-full border border-border px-4 py-2 hover:text-pink md:flex"
+            >
+              <svg {...icon}>{icons.cart}</svg>
+              {badge}
+            </Link>
           </div>
         </div>
+      </nav>
+
+      {/* Mobile bottom bar */}
+      <nav
+        aria-label="Mobile menu"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white pb-[env(safe-area-inset-bottom)] font-nunito md:hidden"
+      >
+        <ul className="grid grid-cols-4">
+          {mobileLinks.map((l) => (
+            <li key={l.path}>
+              <NavLink
+                to={l.path}
+                className={(state) =>
+                  `flex flex-col items-center gap-1 py-2 text-xs font-bold ${linkClass(state)}`
+                }
+              >
+                <span className="relative">
+                  <svg {...icon}>{icons[l.icon]}</svg>
+                  {l.icon === "cart" && (
+                    <span className="absolute -right-3 -top-2">{badge}</span>
+                  )}
+                </span>
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </nav>
     </>
   );
