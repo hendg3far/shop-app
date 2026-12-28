@@ -35,7 +35,7 @@ export default function ProductCard({ product }) {
         </Link>
 
         <div className="absolute inset-x-0 bottom-3 flex justify-center transition duration-300 lg:translate-y-3 lg:opacity-0 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-          <AddToCartButton />
+          <AddToCartButton product={product} />
         </div>
       </div>
 

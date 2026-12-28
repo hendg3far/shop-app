@@ -1,5 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import TopBar from "./TopBar";
+import { useSelector } from "react-redux";
+import { selectCartCount } from "../../store/cartSlice";
 
 const icon = {
   className: "h-6 w-6",
@@ -36,7 +38,7 @@ const linkClass = ({ isActive }) =>
   isActive ? "text-pink" : "text-heading hover:text-pink";
 
 export default function Navbar() {
-  const cartCount = 0;
+  const cartCount = useSelector(selectCartCount);
 
   const badge = (
     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink text-xs font-bold text-white">

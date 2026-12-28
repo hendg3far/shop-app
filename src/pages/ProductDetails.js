@@ -55,7 +55,10 @@ export default function ProductDetails() {
               {product.availabilityStatus} ({product.stock})
             </p>
 
-            <AddToCartButton className="mt-6 w-full md:w-auto md:px-16" />
+            <AddToCartButton
+              product={product}
+              className="mt-6 w-full md:w-auto md:px-16"
+            />
 
             <ul className="mt-8 space-y-2 border-t border-border pt-5 text-sm text-gray-600">
               {info.map((item) => (

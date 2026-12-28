@@ -23,7 +23,7 @@ export default function TopRated() {
     .slice(0, 10);
 
   return (
-    <section>
+    <section className="pb-10">
       <h2 className="mb-8 text-center text-3xl font-extrabold text-heading">
         Top Rated
       </h2>
