@@ -1,14 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { getToken, getUser } from "../utils/storage";
 
-const initialState = {
-  user: getUser(),
-  token: getToken(),
-};
-
 const authSlice = createSlice({
   name: "auth",
-  initialState,
+  initialState: {
+    user: getUser(),
+    token: getToken(),
+  },
   reducers: {
     setCredentials(state, action) {
       state.user = action.payload.user;

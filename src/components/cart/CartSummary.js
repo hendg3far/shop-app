@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import {
   clearCart,
   selectCartCount,
@@ -20,12 +21,12 @@ export default function CartSummary() {
         <span>Total</span> <span>${total.toFixed(2)}</span>
       </p>
 
-      <button
-        type="button"
-        className="mt-6 w-full rounded-full bg-pink py-3 font-bold text-white"
+      <Link
+        to="/checkout"
+        className="mt-6 block w-full rounded-full bg-pink py-3 text-center font-bold text-white"
       >
         Checkout
-      </button>
+      </Link>
       <button
         type="button"
         onClick={() => dispatch(clearCart())}

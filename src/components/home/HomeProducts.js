@@ -5,14 +5,7 @@ import CategoryTabs from "../products/CategoryTabs";
 import ProductsSlider from "../products/ProductsSlider";
 import ErrorMessage from "../ui/ErrorMessage";
 import Loader from "../ui/Loader";
-
-const TECH = [
-  "smartphones",
-  "tablets",
-  "laptops",
-  "mobile-accessories",
-  "mens-watches",
-];
+import { TECH } from "../../constants/categories";
 
 export default function HomeProducts() {
   const [active, setActive] = useState("laptops");

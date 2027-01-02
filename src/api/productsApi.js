@@ -5,6 +5,11 @@ export const getCategories = async ({ signal } = {}) => {
   return data;
 };
 
+export const getProducts = async ({ limit = 0, signal } = {}) => {
+  const { data } = await client.get("/products", { params: { limit }, signal });
+  return data.products;
+};
+
 export const getProductsByCategory = async (
   slug,
   { limit = 12, skip = 0, signal },

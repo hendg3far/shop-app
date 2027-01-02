@@ -1,7 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
+import { useState } from "react";
 import TopBar from "./TopBar";
 import { useSelector } from "react-redux";
 import { selectCartCount } from "../../store/cartSlice";
+import SearchModal from "./SearchModal";
+import useLogout from "../../hooks/useLogout";
 
 const icon = {
   className: "h-6 w-6",
@@ -21,6 +24,7 @@ const icons = {
     </>
   ),
   cart: <path d="M5 8h14v12H5z M9 8V7a3 3 0 0 1 6 0v1" />,
+  logout: <path d="M9 4H5v16h4 M15 8l4 4-4 4 M19 12H9" />,
 };
 
 const links = [
@@ -39,6 +43,10 @@ const linkClass = ({ isActive }) =>
 
 export default function Navbar() {
   const cartCount = useSelector(selectCartCount);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const user = useSelector((state) => state.auth.user);
+  const handleLogout = useLogout();
 
   const badge = (
     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-pink text-xs font-bold text-white">
@@ -73,6 +81,7 @@ export default function Navbar() {
               type="button"
               aria-label="Search"
               className="hover:text-pink"
+              onClick={() => setSearchOpen(true)}
             >
               <svg {...icon}>
                 <circle cx="11" cy="11" r="7" />
@@ -80,13 +89,27 @@ export default function Navbar() {
               </svg>
             </button>
 
-            <Link
-              to="/account"
-              aria-label="Account"
-              className="hidden hover:text-pink md:block"
-            >
-              <svg {...icon}>{icons.account}</svg>
-            </Link>
+            {user ? (
+              <button
+                type="button"
+                aria-label="Logout"
+                title="Logout"
+                onClick={handleLogout}
+                className="hidden hover:text-pink md:block"
+              >
+                <svg {...icon}>
+                  <path d="M9 4H5v16h4 M15 8l4 4-4 4 M19 12H9" />
+                </svg>
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                aria-label="Account"
+                className="hidden hover:text-pink md:block"
+              >
+                <svg {...icon}>{icons.account}</svg>
+              </Link>
+            )}
 
             <Link
               to="/cart"
@@ -108,24 +131,36 @@ export default function Navbar() {
         <ul className="grid grid-cols-4">
           {mobileLinks.map((l) => (
             <li key={l.path}>
-              <NavLink
-                to={l.path}
-                className={(state) =>
-                  `flex flex-col items-center gap-1 py-2 text-xs font-bold ${linkClass(state)}`
-                }
-              >
-                <span className="relative">
-                  <svg {...icon}>{icons[l.icon]}</svg>
-                  {l.icon === "cart" && (
-                    <span className="absolute -right-3 -top-2">{badge}</span>
-                  )}
-                </span>
-                {l.label}
-              </NavLink>
+              {l.icon === "account" && user ? (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex w-full flex-col items-center gap-1 py-2 text-xs font-bold text-heading hover:text-pink"
+                >
+                  <svg {...icon}>{icons.logout}</svg>
+                  Logout
+                </button>
+              ) : (
+                <NavLink
+                  to={l.path}
+                  className={(state) =>
+                    `flex flex-col items-center gap-1 py-2 text-xs font-bold ${linkClass(state)}`
+                  }
+                >
+                  <span className="relative">
+                    <svg {...icon}>{icons[l.icon]}</svg>
+                    {l.icon === "cart" && (
+                      <span className="absolute -right-3 -top-2">{badge}</span>
+                    )}
+                  </span>
+                  {l.label}
+                </NavLink>
+              )}
             </li>
           ))}
         </ul>
       </nav>
+      {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
     </>
   );
 }

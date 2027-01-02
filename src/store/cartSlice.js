@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getCart, getUser } from "../utils/storage";
 import { getFinalPrice } from "../utils/getFinalPrice";
+import { getCart, getUser } from "../utils/storage";
 
 const cartSlice = createSlice({
   name: "cart",
@@ -31,9 +31,7 @@ const cartSlice = createSlice({
     updateQuantity(state, action) {
       const { id, quantity } = action.payload;
       const item = state.items.find((i) => i.id === id);
-      if (!item) return;
-
-      item.quantity = Math.max(1, Math.min(quantity, item.stock));
+      if (item) item.quantity = Math.max(1, Math.min(quantity, item.stock));
     },
     clearCart(state) {
       state.items = [];

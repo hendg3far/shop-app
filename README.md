@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+# AppShop
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive e-commerce front end for tech products, built with React.
 
-## Available Scripts
+**Live demo:** https://appshop-712dd.web.app
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Home page with a hero slider, category tabs, promo banners and top rated products
+- Products page with search, category and price filters, and pagination kept in the URL
+- Product details with an image gallery and customer reviews
+- Search modal in the navbar
+- Cart saved per user and for guests
+- Login and logout
+- Cash on Delivery checkout (demo, no real payment)
+- Mobile bottom navigation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React (Create React App) and React Router
+- Redux Toolkit
+- Tailwind CSS
+- Axios
+- Swiper
+- react-hot-toast
+- DummyJSON API
+- Firebase Hosting
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/hendg3far/shop-app.git
+cd shop-app
+npm install
+npm start
+```
 
-### `npm run build`
+The app runs at http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Demo account
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Username | Password     |
+| -------- | ------------ |
+| `emilys` | `emilyspass` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+This is a public DummyJSON test account.
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── api/          API requests
+├── components/   UI components
+├── constants/    Shared values
+├── hooks/        Custom hooks
+├── pages/        Route pages
+├── store/        Redux slices and store
+└── utils/        Helper functions
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Build and deploy
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+firebase deploy --only hosting
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Notes
 
-## Learn More
+- DummyJSON only simulates adding, updating and deleting carts, so the cart is stored in `localStorage`.
+- Orders are not sent to a server.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Author
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Hend Jafar** · [GitHub](https://github.com/hendg3far) · [LinkedIn](https://www.linkedin.com/in/hend-gafar-705531146/)
